@@ -1,0 +1,6 @@
+fe_amazon/
+node_modules/
+*.log
+.env
+.git/
+.gitignore

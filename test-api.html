@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Test ShopeeFood API</title>
+    </head>
+    <body>
+        <h1>Test ShopeeFood API</h1>
+        <button id="testBtn">Test API</button>
+        <pre id="result"></pre>
+
+        <script>
+        document.getElementById('testBtn').addEventListener('click', async () => {
+            const result = document.getElementById('result');
+            result.textContent = 'Loading...';
+
+            try {
+                const response = await fetch('http://localhost:5000/api/shopee-food-deals');
+                const data = await response.json();
+
+                result.textContent = JSON.stringify(data, null, 2);
+                console.log('API Response:', data);
+            } catch (error) {
+                result.textContent = 'Error: ' + error.message;
+                console.error('API Error:', error);
+            }
+        });
+    </script>
+    </body>
+</html>
